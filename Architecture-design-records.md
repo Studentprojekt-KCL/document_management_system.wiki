@@ -19,10 +19,17 @@ The decision has not changed the circumstances for the system components. Howeve
 
 # ADR 2 (FastAPI)
 **Context**
+
 The security requirements specify that HTTP 2.0 shall be used. Furthermore, it was decided that Python would be used. At this intersection, the choice was to use FastAPI, which was deemed to be well established, as opposed to custom web socket integration, which greatly increases the complexity of the project.
+
 **Decision**
+
 It was decided that FastAPI shall be used for all microservices built to act as an API.
+
 **Status**
+
 Proposed
+
 **Consequences**
+
 This decision does imply that parts of the system security is dependent on the third party library. It does also entail that group members do need to learn about the framework.
