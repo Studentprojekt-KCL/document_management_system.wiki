@@ -31,3 +31,17 @@ The system provides a visualization and caching layer for file attributes and co
 ### Privacy Impact
 
 # Design
+
+## Establish security requirements
+
+## Analyze attack surface
+
+## Threat modeling (STRIDE)
+
+### Spoofing
+
+### Tampering
+### Reputation
+### Information Disclosure
+### Denial of service
+### Elevation of Privilege
