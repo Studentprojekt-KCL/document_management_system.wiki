@@ -1,21 +1,21 @@
 # ADR 1 (Usage of MYSQL)
 
-## Context
+**Context**
 There were two primary arguments as to why MYSQL was decided as the primary database service. Firstly, fast recovery of records is crucial for application speed, while the speed of updating records is less crucial (e.g. SQL was deemed superior over alternatives such as MongoDB). Secondly, the group members have significantly more experience with MYSQL in comparison to other suitable systems, such as PostgreSQL.
-## Decision
+**Decision**
 It was decided that MYSQL will be used in all databases.
-## Status
+**Status**
 Accepted
-## Consequences
+**Consequences**
 The decision has not changed the circumstances for the system components. However, the system might be slightly less scalable compared to alternatives such as PostgreSQL.
 
 
 # ADR 2 (FastAPI)
-## Context
+**Context**
 The security requirements specify that HTTP 2.0 shall be used. Furthermore, it was decided that Python would be used. At this intersection, the choice was to use FastAPI, which was deemed to be well established, as opposed to custom web socket integration, which greatly increases the complexity of the project.
-## Decision
+**Decision**
 It was decided that FastAPI shall be used for all microservices built to act as an API.
-## Status
+**Status**
 Proposed
-## Consequences
+**Consequences**
 This decision does imply that parts of the system security is dependent on the third party library. It does also entail that group members do need to learn about the framework.
