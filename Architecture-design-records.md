@@ -3,12 +3,15 @@
 **Context**
 
 There were two primary arguments as to why MYSQL was decided as the primary database service. Firstly, fast recovery of records is crucial for application speed, while the speed of updating records is less crucial (e.g. SQL was deemed superior over alternatives such as MongoDB). Secondly, the group members have significantly more experience with MYSQL in comparison to other suitable systems, such as PostgreSQL.
+
 **Decision**
 
 It was decided that MYSQL will be used in all databases.
+
 **Status**
 
 Accepted
+
 **Consequences**
 
 The decision has not changed the circumstances for the system components. However, the system might be slightly less scalable compared to alternatives such as PostgreSQL.
