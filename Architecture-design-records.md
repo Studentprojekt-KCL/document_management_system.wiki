@@ -16,8 +16,25 @@ Accepted
 
 The decision has not changed the circumstances for the system components. However, the system might be slightly less scalable compared to alternatives such as PostgreSQL.
 
+# ADR 2 (Python 3.13)
+**Context**
 
-# ADR 2 (FastAPI)
+Looking at the Python version pipeline, it was determined that the 3.13 is a good compromise between maturity and long term support.
+
+**Decision**
+
+Determination to build all system components optimized for Python 3.13.
+
+**Status**
+
+Proposed
+
+**Consequences**
+
+
+
+
+# ADR 3 (FastAPI)
 **Context**
 
 The security requirements specify that HTTP 2.0 shall be used. Furthermore, it was decided that Python would be used. At this intersection, the choice was to use FastAPI, which was deemed to be well established, as opposed to custom web socket integration, which greatly increases the complexity of the project.
