@@ -9,7 +9,7 @@
 - Role based message structure (E.g. for LLM contexts)
 - Execution of vulnerability scans
 - Least privilege principle
-- Document 3rd party libraries used
+- SBOM and ADRs for all used 3d party libraries
 
 ## Create quality gates
 
