@@ -21,7 +21,7 @@ The system provides a visualization and caching layer for file attributes and co
 |Threat|Vulnerability|Likelihood|Impact|
 |---|---|---|---|
 |Privilege escalation|An unauthorized person gets access to the administrator panel.|   |   |
-|Unauthorized file access|   |   |   |
+|Unauthorized file access|A user is able to access a file or some related data to which the individual should not have access.|   |   |
 |DOS attack|   |   |   |
 
 ### Vulnerability monitoring and Scanning
