@@ -41,7 +41,13 @@ The system provides a visualization and caching layer for file attributes and co
 ### Spoofing
 
 ### Tampering
+
 ### Reputation
+
 ### Information Disclosure
+
 ### Denial of service
+
 ### Elevation of Privilege
+
+# Implementation
