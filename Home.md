@@ -6,14 +6,11 @@
 
 ## High level architecture
 
-![Architecture overview](https://github.com/Studentprojekt-KCL/document_management_system/blob/wiki_docs/documentation/images/overview.png)
-
-## Query
-![Query service](https://github.com/Studentprojekt-KCL/document_management_system/blob/wiki_docs/documentation/images/query.png)
+![Architecture overview](https://github.com/Studentprojekt-KCL/document_management_system/blob/initial_docs/documentation/images/overview.png)
 
 ## Search
 Simple search engine on indexing formatted data in the internal cache.
 
 # Refrence
 
-![Refrence](https://github.com/Studentprojekt-KCL/document_management_system/blob/wiki_docs/documentation/images/ref.png)
+![Refrence](https://github.com/Studentprojekt-KCL/document_management_system/blob/initial_docs/documentation/images/ref.png)
