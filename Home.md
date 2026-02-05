@@ -1,7 +1,7 @@
 # Document Management System
 
 > [!WARNING]
-> The information in this file is merely a suggestion, and might be changed in the future.
+> The high level architecture might currently not fully represent the final solution.
 
 
 ## High level architecture
