@@ -87,8 +87,8 @@ The threat modeling is based on the thread scope defied by the system below:
 
 |Threat description|Impact|Mitigation strategy|
 |---|---|---|
-|   |   |   |
-|   |   |   |
+|Unauthorized user is able access administrator panel|Compromise of entire system | |
+|Elevated file access privileges|User is able to execute file actions which should not be allowed.|The file access is primarily outsourced to external AD of choice (optimized for EntraID).|
 |   |   |   |
 
 # Implementation
