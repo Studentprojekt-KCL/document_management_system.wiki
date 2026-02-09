@@ -40,7 +40,7 @@ Likelihoods and Impacts are given as a value between 1 and 5, where 5 is the hig
 
 ## Threat modeling (STRIDE)
 The threat modeling is based on the thread scope defied by the system below:
-[Threat modeling](!https://github.com/Studentprojekt-KCL/document_management_system/blob/develop/documentation/images/threat_modeling.png)
+![Threat modeling](https://github.com/Studentprojekt-KCL/document_management_system/blob/develop/documentation/images/threat_modeling.png)
 
 
 ### Spoofing
