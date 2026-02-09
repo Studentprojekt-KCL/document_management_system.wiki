@@ -1,4 +1,22 @@
-# ADR 1 (MYSQL 8.4)
+# ADR 4 (python lib 'requests' version 2)
+**Context**
+
+The requests library in Python3 is a simple HTTP library for python, which greatly simplifies the process of working with HTTP requests. It is also currently well maintained and used in a lot or large software projects.
+
+**Decision**
+
+To use requests library version 2
+
+**Status**
+
+Suggestion
+
+**Consequences**
+
+The project will be reliant on this third party library, which introduces the risk of unexpected behavior (software bugs) from reliance of code defined outside of this project.
+
+
+# ADR 3 (MYSQL 8.4)
 
 **Context**
 
@@ -34,9 +52,7 @@ Proposed
 **Consequences**
 
 
-
-
-# ADR 3 (FastAPI)
+# ADR 1 (FastAPI)
 **Context**
 
 The security requirements specify that HTTP 2.0 shall be used. Furthermore, it was decided that Python would be used. At this intersection, the choice was to use FastAPI, which was deemed to be well established, as opposed to custom web socket integration, which greatly increases the complexity of the project.
