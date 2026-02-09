@@ -20,9 +20,11 @@ The system provides a visualization and caching layer for file attributes and co
 ### Risk Assessment
 |Threat|Vulnerability|Likelihood|Impact|
 |---|---|---|---|
-|Privilege escalation|An unauthorized person gets access to the administrator panel.|   |   |
-|Unauthorized file access|A user is able to access a file or some related data to which the individual should not have access.|   |   |
-|DOS attack|   |   |   |
+|Privilege escalation|An unauthorized person gets access to the administrator panel.|2|5|
+|Unauthorized file access|A user is able to access a file or some related data to which the individual should not have access.|2|4|
+|DOS attack|The system not accessible due to externally denial of service attack.|3|2|
+
+Likelihoods and Impacts are given as a value between 1 and 5, where 5 is the highest.
 
 ### Vulnerability monitoring and Scanning
 
@@ -37,6 +39,9 @@ The system provides a visualization and caching layer for file attributes and co
 ## Analyze attack surface
 
 ## Threat modeling (STRIDE)
+The threat modeling is based on the thread scope defied by the system below:
+[Threat modeling](!https://github.com/Studentprojekt-KCL/document_management_system/blob/develop/documentation/images/threat_modeling.png)
+
 
 ### Spoofing
 
