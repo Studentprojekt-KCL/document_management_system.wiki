@@ -45,15 +45,51 @@ The threat modeling is based on the thread scope defied by the system below:
 
 ### Spoofing
 
+|Threat description|Impact|Mitigation strategy|
+|---|---|---|
+|   |   |   |
+|   |   |   |
+|   |   |   |
+
 ### Tampering
+
+|Threat description|Impact|Mitigation strategy|
+|---|---|---|
+|   |   |   |
+|   |   |   |
+|   |   |   |
 
 ### Reputation
 
+|Threat description|Impact|Mitigation strategy|
+|---|---|---|
+|   |   |   |
+|   |   |   |
+|   |   |   |
+
 ### Information Disclosure
+
+|Threat description|Impact|Mitigation strategy|
+|---|---|---|
+|   |   |   |
+|   |   |   |
+|   |   |   |
 
 ### Denial of service
 
+|Threat description|Impact|Mitigation strategy|
+|---|---|---|
+|   |   |   |
+|   |   |   |
+|   |   |   |
+
 ### Elevation of Privilege
+
+|Threat description|Impact|Mitigation strategy|
+|---|---|---|
+|   |   |   |
+|   |   |   |
+|   |   |   |
 
 # Implementation
 
