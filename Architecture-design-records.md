@@ -1,3 +1,21 @@
+# ADR 5 (python lib 'mysql-connector-python' version 9.5)
+**Context**
+
+Library to communicate with a MySQL database through python. It is currently receiving a steady flow of commits, [repository](https://github.com/mysql/mysql-connector-python).  
+
+**Decision**
+
+To use mysql-connector-python 9.5
+
+**Status**
+
+Suggestion
+
+**Consequences**
+
+All python written services will use said library to communicate with their MySQL instances.
+
+
 # ADR 4 (python lib 'requests' version 2)
 **Context**
 
