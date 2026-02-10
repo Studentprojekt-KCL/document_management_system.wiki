@@ -65,7 +65,7 @@ Determination to build all system components optimized for Python 3.13.
 
 **Status**
 
-Proposed
+Approved
 
 **Consequences**
 
