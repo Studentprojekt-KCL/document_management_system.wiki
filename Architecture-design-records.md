@@ -9,7 +9,7 @@ To use mysql-connector-python 9.5
 
 **Status**
 
-Suggestion
+Accepted
 
 **Consequences**
 
@@ -27,7 +27,7 @@ To use requests library version 2
 
 **Status**
 
-Suggestion
+Accepted
 
 **Consequences**
 
@@ -65,7 +65,7 @@ Determination to build all system components optimized for Python 3.13.
 
 **Status**
 
-Approved
+Accepted
 
 **Consequences**
 
@@ -81,7 +81,7 @@ It was decided that FastAPI shall be used for all microservices built to act as 
 
 **Status**
 
-Proposed
+Accepted
 
 **Consequences**
 
