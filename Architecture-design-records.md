@@ -1,3 +1,25 @@
+#ADR 7 (Selection of Vite as Build Tool and Development Environment)
+**Context**
+
+The frontend needs a way to manage modern JavaScript, handle security libraries, and optimize code for production. We need a build tool that works with our microservice setup.
+
+**Decision**
+
+To use Vite as build tool and development server for the Vue.js 3 frontend.
+
+**Status**
+
+Suggested / Accepted. (We got a go ahead from Martin)
+
+**Consequences**
+
+Security (ASVS V15.1.2): Allows us to use npm to manage and scan security-critical libraries.
+
+Optimization: Vite minifies the code, which improves performance and reduces information leakage (ASVS V13.4.7).
+
+Using Vite also follows modern best practices, making the frontend maintainable, scalable, and aligned with current security standards.
+
+
 # ADR 6 (Frontend framework Vue.js version 3)
 **Context**
 
