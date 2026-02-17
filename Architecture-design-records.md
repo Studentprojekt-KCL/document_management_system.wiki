@@ -47,7 +47,7 @@ To use Vue.js version 3 as the frontend framework for the project.
 
 **Status**
 
-Suggested
+Suggested (Martin approved)
 
 **Consequences**
 
