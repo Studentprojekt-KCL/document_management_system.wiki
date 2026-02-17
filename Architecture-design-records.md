@@ -1,13 +1,17 @@
 # ADR 6 (Frontend framework Vue.js version 3)
 **Context**
+
 The project needs a frontend framework to communicate with backend microservices developed using FastAPI. This means the frontend should to be modular, maintainable, and capable of consuming REST APIs. It should also be easy to develop and integrate with the rest of the system.
 Vue.js is a modern JavaScript framework, well-documented and active community support. Version 3 is the current major release, and there is no info of EOL.
 
 Structre:
+
 HTML
     • Template first → easiest to see what the component renders
+
 Javascript
     • Logic second → how it behaves
+
 CSS
     • Style last → how it looks
 
