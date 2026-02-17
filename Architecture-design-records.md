@@ -1,4 +1,4 @@
-#ADR 7 (Selection of Vite as Build Tool and Development Environment)
+# ADR 7 (Selection of Vite as Build Tool and Development Environment)
 
 **Context**
 
