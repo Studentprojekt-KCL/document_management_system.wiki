@@ -1,4 +1,5 @@
 #ADR 7 (Selection of Vite as Build Tool and Development Environment)
+
 **Context**
 
 The frontend needs a way to manage modern JavaScript, handle security libraries, and optimize code for production. We need a build tool that works with our microservice setup.
