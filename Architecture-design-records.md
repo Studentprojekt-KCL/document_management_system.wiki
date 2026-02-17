@@ -7,13 +7,16 @@ Vue.js is a modern JavaScript framework, well-documented and active community su
 Structre:
 
 HTML
-    • Template first → easiest to see what the component renders
+
+    Template first → easiest to see what the component renders
 
 Javascript
-    • Logic second → how it behaves
+
+    Logic second → how it behaves
 
 CSS
-    • Style last → how it looks
+
+    Style last → how it looks
 
 **Decision**
 
