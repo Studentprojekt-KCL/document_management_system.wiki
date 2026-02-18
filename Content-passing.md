@@ -25,9 +25,10 @@
   {
     "content": "string",
     "metadata": {
-      "name": "string",
-      "author": "string",
-      "version": "string"
+      "name": "<string>",
+      "author": "<string>",
+      "created_date": "<string>",
+      "last_edit_date": "<string>",
     }
   }
 ]
