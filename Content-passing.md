@@ -8,20 +8,27 @@
 
 ```JSON
 {
-"data": {},
-"search": {
-	"params": {}
-	}
+  "user_id": "string",
+  "query": "string",
+  "metadata": {
+    "name": "string",
+    "author": "string",
+    "version": "string"
+  }
 }
 ```
 
 ## Upstream structure
 
 ```JSON
-{
-"title": "",
-"owner": "",
-"reference": <URL REFERNCE>,
-"content": ""
-}
+[
+  {
+    "content": "string",
+    "metadata": {
+      "name": "string",
+      "author": "string",
+      "version": "string"
+    }
+  }
+]
 ```
