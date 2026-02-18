@@ -13,7 +13,10 @@
   "metadata": {
     "name": "string",
     "author": "string",
-    "version": "string"
+    "created_before": "string",
+    "created_after": "string",
+    "edited_before": "string",
+    "edited_after": "string",
   }
 }
 ```
