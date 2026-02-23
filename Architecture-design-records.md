@@ -10,7 +10,7 @@ To use Vite as build tool and development server for the Vue.js 3 frontend.
 
 **Status**
 
-Suggested / Accepted. (We got a go ahead from Martin)
+Accepted
 
 **Consequences**
 
@@ -47,7 +47,7 @@ To use Vue.js version 3 as the frontend framework for the project.
 
 **Status**
 
-Suggested (Martin approved)
+Accepted
 
 **Consequences**
 
