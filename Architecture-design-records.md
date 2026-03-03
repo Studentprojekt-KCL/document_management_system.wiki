@@ -1,3 +1,23 @@
+
+# ADR 8 (python lib 'tantivy-py' version 0.25)
+**Context**
+
+[Tantivy](https://github.com/quickwit-oss/tantivy) is a full text search engine inspired by [Apache Lucene](https://lucene.apache.org).
+[Tantivy-py](https://github.com/quickwit-oss/tantivy-py) is a wrapper library for Tantivy. Both receive weekly commits and are well established.
+
+**Decision**
+
+To use tantivy-py 0.25 in the Search Engine.
+
+**Status**
+
+Sugestion
+
+**Consequences**
+
+The Search engine will utilize tantivy-py to index and query documents.
+
+
 # ADR 7 (Selection of Vite as Build Tool and Development Environment)
 
 **Context**
