@@ -13,6 +13,7 @@ To use MinIO.
 Sugestion
 
 **Consequences**
+
 Implementation might become more difficult, while reliability and file concurrency in production system should be high. 
 
 
