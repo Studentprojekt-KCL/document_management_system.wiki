@@ -1,4 +1,21 @@
 
+# ADR 8 (MinIO)
+**Context**
+
+A light weight system with high availability and reliability is needed to pass large amounts of documents from the connector level to higher indexing layers (typically referencing indexing for the search engine). Minio is a common opens source project used in large scale product (often integrated with Amazon S3).
+
+**Decision**
+
+To use MinIO.
+
+**Status**
+
+Sugestion
+
+**Consequences**
+Implementation might become more difficult, while reliability and file concurrency in production system should be high. 
+
+
 # ADR 8 (python lib 'tantivy-py' version 0.25)
 **Context**
 
