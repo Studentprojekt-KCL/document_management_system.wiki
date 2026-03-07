@@ -1,5 +1,23 @@
+# ADR 10 (boto3 (python package version 1.42))
 
-# ADR 8 (MinIO)
+**Context**
+
+A reliable library to interface with MinIO is required. Boto3 is maintained and published by [Amazon Web Services](https://aws.amazon.com/what-is-aws/), and receives regular updates.
+
+**Decision**
+
+To use boto3.
+
+**Status**
+
+Sugestion
+
+**Consequences**
+
+Further reliability on third party packages.
+
+
+# ADR 9 (MinIO)
 **Context**
 
 A light weight system with high availability and reliability is needed to pass large amounts of documents from the connector level to higher indexing layers (typically referencing indexing for the search engine). Minio is a common opens source project used in large scale product (often integrated with Amazon S3).
