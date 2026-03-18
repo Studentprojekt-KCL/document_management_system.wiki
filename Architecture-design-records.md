@@ -1,4 +1,4 @@
-# ADR 10 (boto3 (python package version 1.42))
+# ADR 19 (boto3 (python package version 1.42))
 
 **Context**
 
@@ -17,7 +17,7 @@ Sugestion
 Further reliability on third party packages.
 
 
-# ADR 9 (MinIO)
+# ADR 18 (MinIO)
 **Context**
 
 A light weight system with high availability and reliability is needed to pass large amounts of documents from the connector level to higher indexing layers (typically referencing indexing for the search engine). Minio is a common opens source project used in large scale product (often integrated with Amazon S3).
@@ -35,7 +35,7 @@ Sugestion
 Implementation might become more difficult, while reliability and file concurrency in production system should be high. 
 
 
-# ADR 8 (python lib 'tantivy-py' version 0.25)
+# ADR 17 (python lib 'tantivy-py' version 0.25)
 **Context**
 
 [Tantivy](https://github.com/quickwit-oss/tantivy) is a full text search engine inspired by [Apache Lucene](https://lucene.apache.org).
@@ -54,7 +54,7 @@ Sugestion
 The Search engine will utilize tantivy-py to index and query documents.
 
 
-# ADR 7 (Selection of Vite as Build Tool and Development Environment)
+# ADR 16 (Selection of Vite as Build Tool and Development Environment)
 
 **Context**
 
@@ -77,7 +77,7 @@ Optimization: Vite minifies the code, which improves performance and reduces inf
 Using Vite also follows modern best practices, making the frontend maintainable, scalable, and aligned with current security standards.
 
 
-# ADR 6 (Frontend framework Vue.js version 3)
+# ADR 15 (Frontend framework Vue.js version 3)
 **Context**
 
 The project needs a frontend framework to communicate with backend microservices developed using FastAPI. This means the frontend should to be modular, maintainable, and capable of consuming REST APIs. It should also be easy to develop and integrate with the rest of the system.
@@ -111,7 +111,7 @@ The frontend will be developed as a separate JavaScript-based application.
 The project will dependent on the Vue.js ecosystem and related tooling.
 
 
-# ADR 5 (python lib 'mysql-connector-python' version 9.5)
+# ADR 14 (python lib 'mysql-connector-python' version 9.5)
 **Context**
 
 Library to communicate with a MySQL database through python. It is currently receiving a steady flow of commits, [repository](https://github.com/mysql/mysql-connector-python).  
@@ -129,7 +129,7 @@ Accepted
 All python written services will use said library to communicate with their MySQL instances.
 
 
-# ADR 4 (python lib 'requests' version 2)
+# ADR 13 (python lib 'requests' version 2)
 **Context**
 
 The requests library in Python3 is a simple HTTP library for python, which greatly simplifies the process of working with HTTP requests. It is also currently well maintained and used in a lot or large software projects.
@@ -147,7 +147,7 @@ Accepted
 The project will be reliant on this third party library, which introduces the risk of unexpected behavior (software bugs) from reliance of code defined outside of this project.
 
 
-# ADR 3 (MYSQL 8.4)
+# ADR 12 (MYSQL 8.4)
 
 **Context**
 
@@ -167,7 +167,7 @@ Accepted
 
 The decision has not changed the circumstances for the system components. However, the system might be slightly less scalable compared to alternatives such as PostgreSQL.
 
-# ADR 2 (Python 3.13)
+# ADR 11 (Python 3.13)
 **Context**
 
 Looking at the Python version pipeline, it was determined that the 3.13 is a good compromise between maturity and long term support.
@@ -183,7 +183,7 @@ Accepted
 **Consequences**
 
 
-# ADR 1 (FastAPI)
+# ADR 10 (FastAPI)
 **Context**
 
 The security requirements specify that HTTP 2.0 shall be used. Furthermore, it was decided that Python would be used. At this intersection, the choice was to use FastAPI, which was deemed to be well established, as opposed to custom web socket integration, which greatly increases the complexity of the project.
@@ -199,3 +199,210 @@ Accepted
 **Consequences**
 
 This decision does imply that parts of the system security is dependent on the third party library. It does also entail that group members do need to learn about the framework.
+
+Gemini said
+Based on the whiteboard sketch you provided, I can certainly draft Architecture Decision Records (ADRs) for the services outlined.
+
+Since whiteboard diagrams capture high-level structural intent rather than deep technical details, I will infer the Context and Consequences based on standard software engineering patterns associated with these types of components (like reverse proxies, connector managers, and search engines).
+
+Here are the drafted ADRs based on your architecture overview.
+
+# ADR 10 (Identity and Access Management)
+
+**Context**
+
+The system requires robust user authentication and authorization, particularly for the Web/Admin interface. There is a need to support enterprise environments while keeping development environments accessible.
+
+**Decision**
+
+Integrate with Entra ID as the primary identity provider for production environments. Use Keycloak in the development environment to simulate enterprise auth or act as an identity broker.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Centralized identity management that aligns with enterprise IT standards (A.D.).
+
+Negative/Risk: Requires managing two distinct authentication strategies/configurations between dev (Keycloak) and production (A.D.), which could lead to environment-specific bugs.
+
+# ADR 9 (Client Application)
+
+**Context**
+
+End-users and system administrators require a graphical interface to interact with the system's core capabilities, configure connectors, and view data.
+
+**Decision**
+
+Implement a dedicated Web/Admin frontend application, decoupled from the backend services.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Allows independent scaling and deployment of the frontend. Enables the use of modern SPA (Single Page Application) frameworks.
+
+Negative/Risk: Requires a mechanism to route API requests securely and avoid Cross-Origin Resource Sharing (CORS) complexities, necessitating a Reverse Proxy.
+
+# ADR 8 (API Gateway / Routing)
+
+**Context**
+
+The Web/Admin client needs to communicate securely with the backend APIs without hardcoding multiple service endpoints.
+
+**Decision**
+
+Introduce a Reverse Proxy (Rev Proxy) as the single point of entry between the Web/Admin client and the Main API.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Simplifies client configuration. Provides a centralized location for TLS termination, routing, rate limiting, and potentially static asset serving.
+
+Negative/Risk: Adds an extra network hop and a potential single point of failure if not deployed with high availability.
+
+# ADR 7 (Core Orchestration)
+
+**Context**
+
+The system needs a central orchestrator to handle business logic, manage client requests, and coordinate complex operations across specialized subsystems (Query, Search, Connectors).
+
+**Decision**
+
+Develop a "Main API" service to serve as the core backend monolith or macro-service. It will interface with the Reverse Proxy, Query service, Search Engine, and Connector Manager.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Centralizes core business rules and keeps the overall architecture conceptually simple by having a clear "brain" of the operation.
+
+Negative/Risk: Can become a development bottleneck if too much domain logic is packed into it. Requires careful API design to manage the "write metadata" flows with the Connector Manager.
+
+# ADR 6 (Search Infrastructure)
+
+**Context**
+
+The system requires fast, scalable full-text or specialized search capabilities that standard relational databases struggle to provide efficiently at scale.
+
+**Decision**
+
+Implement a dedicated Search Engine service (Search.E), coordinated by the Main API and populated by the Connector Manager.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Highly performant search and indexing capabilities, offloading heavy read queries from primary databases.
+
+Negative/Risk: Introduces the challenge of maintaining "eventual consistency" between the source data (Connectors) and the Search index.
+
+# ADR 5 (Complex Data Retrieval)
+
+**Context**
+
+The system requires complex data retrieval, aggregations, or analytics that go beyond basic CRUD operations or simple full-text searches.
+
+**Decision**
+
+Isolate this specific logic into a dedicated "Query" service, accessible via the Main API.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Prevents complex read operations from tying up the Main API's resources. Allows for independent optimization of query execution.
+
+Negative/Risk: Adds network latency between the Main API and the Query service.
+
+# ADR 4 (Data Ingestion Orchestration)
+
+**Context**
+
+The system must integrate with various external, third-party, and legacy systems to ingest data and metadata.
+
+**Decision**
+
+Create a centralized Connector Manager (ConnectorM) to orchestrate all data source integrations. It will coordinate writing metadata to the Main API and feeding the Search Engine.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Abstracts the complexity of external system integration away from the Main API. Standardizes the ingestion pipeline.
+
+Negative/Risk: Becomes a highly critical path for data freshness. If ConnectorM fails, the system's data becomes stale.
+
+# ADR 3 (Source-Specific Integrations)
+
+**Context**
+
+External data sources (like GitLab repositories or SMB file shares) have distinct APIs, authentication mechanisms, and rate limits.
+
+**Decision**
+
+Implement modular, source-specific worker services (Gitlab-Con, SMB-Con, etc.) managed by ConnectorM. As drawn, each will manage its own localized database/cache state.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Highly extensible. New data sources can be added by writing a new connector without modifying the core system. Local databases allow connectors to maintain sync states (e.g., watermarks) independently.
+
+Negative/Risk: Proliferation of microservices and small databases, which increases operational overhead, monitoring requirements, and deployment complexity.
+
+# ADR 2 (Legacy Integration)
+
+**Context**
+
+The system needs to pull data from existing organizational databases that cannot be modified.
+
+**Decision**
+
+The Connector Manager will integrate directly with "Legacy DB's" as a distinct data source type.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Unlocks valuable existing data silos.
+
+Negative/Risk: Tightly couples the modern architecture to legacy schemas. Heavy queries from ConnectorM could negatively impact the performance of production legacy systems.
+
+# ADR 1 (Centralized Observability)
+
+**Context**
+
+With a distributed architecture containing multiple APIs, an API gateway, a search engine, and numerous connector microservices, debugging issues locally on individual servers is unscalable.
+
+**Decision**
+
+Implement a centralized logging architecture. All components (Main API, ConnectorM, etc.) will asynchronously stream their logs (denoted by the dotted lines) to a central "Logs" repository/database.
+
+**Status**
+
+Accepted
+
+**Consequences**
+
+Positive: Drastically reduces mean time to resolution (MTTR) for debugging. Enables system-wide auditing and performance monitoring.
+
+Negative/Risk: Requires a robust logging stack (e.g., ELK stack, Datadog, Splunk) capable of handling high-volume ingestion without dropping data.
