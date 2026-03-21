@@ -1,3 +1,23 @@
+# ADR 20 (markdown-pdf (python package version 1.13))
+
+**Context**
+
+A python library for converting Markdown strings to a PDF file. Repository seems relatively active with the last commits pushed in 15.02.26, [markdown-pdf](https://github.com/vb64/markdown-pdf).
+
+**Decision**
+
+Use markdown-pdf for the md-to-pdf endpoint in the query service. 
+
+**Status**
+
+Sugestion
+
+**Consequences**
+
+Positive: One simple library to do the convertion with.
+
+Negative: It uses to libraries, [markdown-it-py](https://github.com/executablebooks/markdown-it-py) to convert the markdown to HTML and [PyMuPDF](https://github.com/pymupdf/PyMuPDF) to convert the HTML to PDF. We could simply skip the middle hand and use them directly.
+
 # ADR 19 (boto3 (python package version 1.42))
 
 **Context**
