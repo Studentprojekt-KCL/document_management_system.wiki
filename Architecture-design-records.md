@@ -10,7 +10,7 @@ Use markdown-pdf for the md-to-pdf endpoint in the query service.
 
 **Status**
 
-Sugestion
+Suggestion
 
 **Consequences**
 
@@ -30,7 +30,7 @@ To use boto3.
 
 **Status**
 
-Sugestion
+Suggestion
 
 **Consequences**
 
@@ -48,7 +48,7 @@ To use MinIO.
 
 **Status**
 
-Sugestion
+Suggestion
 
 **Consequences**
 
@@ -67,7 +67,7 @@ To use tantivy-py 0.25 in the Search Engine.
 
 **Status**
 
-Sugestion
+Suggestion
 
 **Consequences**
 
