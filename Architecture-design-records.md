@@ -20,24 +20,26 @@ Adopt and enforce asynchronous HTTP calls using the `httpx` library.
 
 Suggested
 
-** Consequences **
+**Consequences**
 
-**Positive**
+Positive
 
 - Improved scalability and performance  
 - Better resource utilization  
 - Consistent HTTP client across the codebase  
 
-**Negative**
+Negative
 
 - Increased complexity with async patterns  
 - Learning curve for developers  
 - Refactoring effort for existing code  
 
-**Neutral / Trade-offs**
+Neutral / Trade-offs
 
 - Some dependencies may remain synchronous  
 - Async testing requires additional setup  
+
+
 # ADR 20 (markdown-pdf (python package version 1.13))
 
 **Context**
