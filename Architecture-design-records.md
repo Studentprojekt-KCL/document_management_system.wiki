@@ -1,12 +1,12 @@
 # ADR 21: Enforce Async HTTP Calls Using httpx
 
-** Context **
+**Context**
 
 The system performs HTTP requests to external and internal services. These have mostly been implemented using synchronous libraries (e.g., `requests`), which block execution and limit scalability under load.
 
 To improve performance and better handle concurrent I/O, asynchronous patterns (`async`/`await`) are needed. A modern HTTP client that supports async usage and integrates well with Python frameworks is required.
 
-** Decision **
+**Decision**
 
 Adopt and enforce asynchronous HTTP calls using the `httpx` library.
 
@@ -16,7 +16,7 @@ Adopt and enforce asynchronous HTTP calls using the `httpx` library.
 - Provide shared utilities for configuration (timeouts, retries, etc.)  
 - Document and justify any exceptions  
 
-** Status **
+**Status**
 
 Suggested
 
