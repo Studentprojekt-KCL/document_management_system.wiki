@@ -1,45 +1,43 @@
-# ADR 21: (Enforce Async HTTP Calls Using httpx)
+# ADR 21: Enforce Async HTTP Calls Using httpx
 
 ** Context **
-The system relies on making HTTP requests to external services and internal APIs. Historically, these calls have been implemented using synchronous libraries (e.g., `requests`), which block execution while waiting for responses. As the system scales and concurrency demands increase, blocking I/O leads to reduced throughput, inefficient resource usage, and degraded performance under load.
 
-To improve responsiveness and scalability, especially in I/O-bound operations, adopting asynchronous programming patterns is necessary. Python’s async/await syntax enables non-blocking execution, allowing the system to handle multiple requests concurrently.
+The system performs HTTP requests to external and internal services. These have mostly been implemented using synchronous libraries (e.g., `requests`), which block execution and limit scalability under load.
 
-A suitable HTTP client library is required that supports both synchronous and asynchronous usage, integrates well with modern Python async frameworks, and provides a familiar API.
+To improve performance and better handle concurrent I/O, asynchronous patterns (`async`/`await`) are needed. A modern HTTP client that supports async usage and integrates well with Python frameworks is required.
 
 ** Decision **
-We will enforce the use of asynchronous HTTP calls across the codebase and standardize on the `httpx` library for all HTTP interactions.
 
-Key points:
-- All new HTTP integrations must use `httpx.AsyncClient`.
-- Existing synchronous HTTP calls (e.g., using `requests`) should be gradually migrated to async implementations.
-- Code interacting with HTTP services must be written using `async`/`await` patterns.
-- Shared utilities and wrappers will be created to centralize HTTP configuration (timeouts, retries, headers, logging).
-- Exceptions to async usage must be explicitly justified and documented.
+Adopt and enforce asynchronous HTTP calls using the `httpx` library.
+
+- Use `httpx.AsyncClient` for all new HTTP integrations  
+- Gradually migrate existing synchronous calls  
+- Require `async`/`await` for HTTP-related code  
+- Provide shared utilities for configuration (timeouts, retries, etc.)  
+- Document and justify any exceptions  
 
 ** Status **
+
 Suggested
 
 ** Consequences **
 
-Positive
-- Improved performance and scalability through non-blocking I/O.
-- Better resource utilization under high concurrency.
-- Consistency in HTTP client usage across the codebase.
-- Easier integration with async frameworks (e.g., FastAPI, asyncio-based services).
-- `httpx` provides both sync and async APIs, easing migration.
+**Positive**
 
-Negative
-- Increased complexity in code due to async/await patterns.
-- Requires developers to understand asynchronous programming concepts.
-- Potential need to refactor large portions of existing synchronous code.
-- Debugging async code can be more challenging.
+- Improved scalability and performance  
+- Better resource utilization  
+- Consistent HTTP client across the codebase  
 
-Neutral / Trade-offs
-- Some libraries and legacy components may not support async, requiring adapters or isolation.
-- Testing async code requires additional tooling and patterns (e.g., async test frameworks).
-- Strict enforcement may slow down short-term development during the transition period.
+**Negative**
 
+- Increased complexity with async patterns  
+- Learning curve for developers  
+- Refactoring effort for existing code  
+
+**Neutral / Trade-offs**
+
+- Some dependencies may remain synchronous  
+- Async testing requires additional setup  
 # ADR 20 (markdown-pdf (python package version 1.13))
 
 **Context**
