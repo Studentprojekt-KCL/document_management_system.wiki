@@ -1,3 +1,22 @@
+# ADR 22: Use "Documents only" Terminology for File Filtering
+
+**Context**
+We need a clear and consistent term to describe a file selection mode that focuses on readable document content while excluding non-relevant file types. Previous phrasing like "exclude code files" and "text files only" was either too narrow or misleading.
+
+**Decision**
+We will use the term "Documents only" to describe this mode. It was chosen over "exclude code files" because we intend to exclude more than just code (e.g., binaries and structured data files). It was also preferred over "text files only" since formats like Excel and PowerPoint should be excluded despite containing text.
+
+**Status**
+Suggested
+
+**Suggested**
+Use "Documents only" consistently in code, documentation, and UI to avoid ambiguity.
+
+**Consequences**
+
+Positive: More accurate and flexible terminology that better reflects actual filtering behavior.
+Negative: May require initial clarification for users familiar with previous terms.
+
 # ADR 21: Enforce Async HTTP Calls Using httpx
 
 **Context**
