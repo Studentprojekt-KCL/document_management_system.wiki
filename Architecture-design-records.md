@@ -1,3 +1,39 @@
+# ADR 24: (aiofiles (python package version 25.1)
+
+**Context**
+
+Waiting for IO operations take too long, wasted cycles.
+
+**Decision**
+
+To use aiofiles instead of regular python IO operations in asynchronous contexts.
+
+**Status**
+
+Suggested
+
+**Consequences**
+
+Use aiofiles.
+
+# ADR 23: (smbprotocol (python package version 1.16))
+
+**Context**
+
+Walking through the whole SMB each time takes too long.
+
+**Decision**
+
+To use the library smbprotocol to handle change notifier connections to the SMB server. Letting the SMB server notify us of potential changes instead of having to look for them.
+
+**Status**
+
+Suggested
+
+**Consequences**
+
+Use smbprotocol to handle change notifier communication with the SMB server in the SMB connector.
+
 # ADR 22: Use "Documents only" Terminology for File Filtering
 
 **Context**
