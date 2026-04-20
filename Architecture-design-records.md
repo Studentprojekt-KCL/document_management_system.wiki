@@ -10,7 +10,7 @@ To use aiofiles instead of regular python IO operations in asynchronous contexts
 
 **Status**
 
-Suggested
+Accepted
 
 **Consequences**
 
@@ -28,7 +28,7 @@ To use the library smbprotocol to handle change notifier connections to the SMB 
 
 **Status**
 
-Suggested
+Accepted
 
 **Consequences**
 
@@ -46,7 +46,7 @@ We will use the term "Documents only" to describe this mode. It was chosen over 
 
 **Status**
 
-Suggested
+Accepted
 
 **Suggested**
 
@@ -77,7 +77,7 @@ Adopt and enforce asynchronous HTTP calls using the `httpx` library.
 
 **Status**
 
-Suggested
+Accepted
 
 **Consequences**
 
