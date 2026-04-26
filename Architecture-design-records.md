@@ -77,7 +77,7 @@ Adopt and enforce asynchronous HTTP calls using the `httpx` library.
 
 **Status**
 
-Accepted
+Rejected (the library has not been updated since dec 2024).
 
 **Consequences**
 
