@@ -1,3 +1,22 @@
+# ADR 25: (markitdown (python package version 0.1.5)
+
+**Context**
+
+The classifier, summarizer, and search engine needs a way to convert PDFs and DOCX files to give accurate results.
+
+**Decision**
+
+To use Markitdown to convert PDFs and ZIP-structured files to easily parsable Markdown.
+
+**Status**
+
+Suggested
+
+**Consequences**
+
+- Pros: Classifier, summarizer, and search engine will be able to give meaningful responses for the supported file.
+- Cons: Microsoft maintains it. 
+
 # ADR 24: (aiofiles (python package version 25.1)
 
 **Context**
