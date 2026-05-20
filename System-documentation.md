@@ -4,4 +4,4 @@
 
 ### Changing security classifications
 
-Only a user in the defined admin group (TODO set env var name), can update security classifications.
+Only a user in the defined admin group DMISAPI_ADMIN_ROLES, can update security classifications.
